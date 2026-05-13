@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Z-MART | Fruits Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-shopping-bag"></i> Z-MART</a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <div class="dropdown">
+                <a href="#"><i class="fas fa-th"></i> Categories</a>
+                <div class="dropdown-menu">
+                    <a href="shoes.html"><i class="fas fa-shoe-prints"></i> Shoes</a>
+                    <a href="fan.html"><i class="fas fa-fan"></i> Fan</a>
+                    <a href="clothe.html"><i class="fas fa-shirt"></i> Clothes</a>
+                    <a href="fruit.html"><i class="fas fa-apple-alt"></i> Fruits</a>
+                    <a href="vegetable.html"><i class="fas fa-carrot"></i> Vegetables</a>
+                    <div class="nested-dropdown">
+                        <a href="#"><i class="fas fa-laptop"></i> Digital Gadgets <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 10px;"></i></a>
+                        <div class="nested-dropdown-menu">
+                            <a href="samsung.html"><i class="fas fa-mobile-alt"></i> Samsung</a>
+                            <a href="sony.html"><i class="fas fa-gamepad"></i> Sony</a>
+                            <a href="canon.html"><i class="fas fa-camera"></i> Canon</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="offer.html"><i class="fas fa-tags"></i> Offers</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        </div>
+        <div class="search-container">
+            <input type="text" id="productSearch" placeholder="Search fruits..." onkeyup="searchProducts()">
+            <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="nav-controls">
+            <div class="cart-btn" onclick="showReceipt()" style="cursor: pointer; font-size: 20px; color: white;">
+                🛒 <span id="cart-count">0</span>
+            </div>
+            <a href="#" onclick="goToLogin(); return false;" id="loginBtn" style="color: #ccc; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.3s;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <button id="logoutBtn" onclick="logout()" class="logout-btn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="product-grid" id="grid">
+        <div class="card" data-name="Fresh Apples" data-price="5">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/apple,fruit" alt="Fresh Apples" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Fresh Apples</h3>
+                <p>Crisp and sweet red apples. (Per Kg)</p>
+                <span class="price">$5</span>
+                <button class="buy-btn" onclick="addToCart('Fresh Apples', 5)">Buy Now</button>
+            </div>
+        </div>
+lw
+        <div class="card" data-name="Ripe Bananas" data-price="3">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/banana" alt="Ripe Bananas" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Ripe Bananas</h3>
+                <p>Rich in potassium. (Per Kg)</p>
+                <span class="price">$3</span>
+                <button class="buy-btn" onclick="addToCart('Ripe Bananas', 3)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="Juicy Oranges" data-price="4">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/orange,fruit" alt="Juicy Oranges" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Juicy Oranges</h3>
+                <p>Freshly picked citrus oranges. (Per Kg)</p>
+                <span class="price">$4</span>
+                <button class="buy-btn" onclick="addToCart('Juicy Oranges', 4)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="Sweet Mangoes" data-price="8">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/mango" alt="Sweet Mangoes" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Sweet Mangoes</h3>
+                <p>King of fruits, perfectly ripe. (Per Kg)</p>
+                <span class="price">$8</span>
+                <button class="buy-btn" onclick="addToCart('Sweet Mangoes', 8)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="Green Grapes" data-price="6">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/grapes" alt="Green Grapes" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Green Grapes</h3>
+                <p>Seedless fresh green grapes. (Per Kg)</p>
+                <span class="price">$6</span>
+                <button class="buy-btn" onclick="addToCart('Green Grapes', 6)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="Fresh Pineapple" data-price="7">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/pineapple" alt="Fresh Pineapple" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Fresh Pineapple</h3>
+                <p>Tropical and sweet pineapple. (Per Kg)</p>
+                <span class="price">$7</span>
+                <button class="buy-btn" onclick="addToCart('Fresh Pineapple', 7)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="Watermelon" data-price="10">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/watermelon" alt="Watermelon" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Watermelon</h3>
+                <p>Refreshing and hydrating. (Per Kg)</p>
+                <span class="price">$10</span>
+                <button class="buy-btn" onclick="addToCart('Watermelon', 10)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="Strawberries" data-price="12">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/strawberry" alt="Strawberries" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Strawberries</h3>
+                <p>Farm fresh red strawberries. (Per Kg)</p>
+                <span class="price">$12</span>
+                <button class="buy-btn" onclick="addToCart('Strawberries', 12)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="Papaya" data-price="5">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/papaya" alt="Papaya" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Papaya</h3>
+                <p>Healthy and delicious papaya. (Per Kg)</p>
+                <span class="price">$5</span>
+                <button class="buy-btn" onclick="addToCart('Papaya', 5)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="Kiwi" data-price="9">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/kiwi" alt="Kiwi" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Kiwi</h3>
+                <p>Vitamin C rich fresh kiwi. (Per Kg)</p>
+                <span class="price">$9</span>
+                <button class="buy-btn" onclick="addToCart('Kiwi', 9)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="Peaches" data-price="7">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/peach" alt="Peaches" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Peaches</h3>
+                <p>Soft and juicy peaches. (Per Kg)</p>
+                <span class="price">$7</span>
+                <button class="buy-btn" onclick="addToCart('Peaches', 7)">Buy Now</button>
+            </div>
+        </div>
+
+        <div class="card" data-name="Sweet Cherries" data-price="15">
+            <div class="img-box">
+                <img src="https://loremflickr.com/400/300/cherry" alt="Sweet Cherries" class="responsive-img" loading="lazy">
+            </div>
+            <div class="card-overlay">
+                <h3>Sweet Cherries</h3>
+                <p>Premium quality dark cherries. (Per Kg)</p>
+                <span class="price">$15</span>
+                <button class="buy-btn" onclick="addToCart('Sweet Cherries', 15)">Buy Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <script src="footer.js"></script>
+
+    <script src="run.js"></script>
+</body>
+</html>

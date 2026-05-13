@@ -1,0 +1,162 @@
+e<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Z-MART | Sony Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-shopping-bag"></i> Z-MART</a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <div class="dropdown">
+                <a href="#"><i class="fas fa-th"></i> Categories</a>
+                <div class="dropdown-menu">
+                    <a href="shoes.html"><i class="fas fa-shoe-prints"></i> Shoes</a>
+                    <a href="fan.html"><i class="fas fa-fan"></i> Fan</a>
+                    <a href="clothe.html"><i class="fas fa-shirt"></i> Clothes</a>
+                    <a href="fruit.html"><i class="fas fa-apple-alt"></i> Fruits</a>
+                    <a href="vegetable.html"><i class="fas fa-carrot"></i> Vegetables</a>
+                    <div class="nested-dropdown">
+                        <a href="#"><i class="fas fa-laptop"></i> Digital Gadgets <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 10px;"></i></a>
+                        <div class="nested-dropdown-menu">
+                            <a href="samsung.html"><i class="fas fa-mobile-alt"></i> Samsung</a>
+                            <a href="sony.html"><i class="fas fa-gamepad"></i> Sony</a>
+                            <a href="canon.html"><i class="fas fa-camera"></i> Canon</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="offer.html"><i class="fas fa-tags"></i> Offers</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        </div>
+        <div class="search-container">
+            <input type="text" id="productSearch" placeholder="Search Sony..." onkeyup="searchProducts()">
+            <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="nav-controls">
+            <div class="cart-btn" onclick="showReceipt()" style="cursor: pointer; font-size: 20px; color: white;">
+                🛒 <span id="cart-count">0</span>
+            </div>
+            <a href="#" onclick="goToLogin(); return false;" id="loginBtn" style="color: #ccc; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.3s;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <button id="logoutBtn" onclick="logout()" class="logout-btn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <h1 style="text-align: center; margin-top: 30px; font-size: 32px;"><i class="fas fa-gamepad"></i> Sony Collection</h1>
+    
+    <div class="product-grid" id="grid">
+        <!-- Card 1 -->
+        <div class="card" data-name="PlayStation 5" data-price="499">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/ps5" alt="PlayStation 5" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>PlayStation 5</h3><p>Next-gen console gaming.</p><span class="price">$499</span><button class="buy-btn" onclick="addToCart('PlayStation 5', 499)">Buy Now</button></div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card" data-name="DualSense Controller" data-price="69">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/ps5controller" alt="DualSense Controller" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>DualSense Controller</h3><p>Haptic feedback immersion.</p><span class="price">$69</span><button class="buy-btn" onclick="addToCart('DualSense Controller', 69)">Buy Now</button></div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card" data-name="WH-1000XM5" data-price="398">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/sony,headphones" alt="WH-1000XM5" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>WH-1000XM5</h3><p>Industry-leading noise canceling.</p><span class="price">$398</span><button class="buy-btn" onclick="addToCart('WH-1000XM5', 398)">Buy Now</button></div>
+        </div>
+        <!-- Card 4 -->
+        <div class="card" data-name="WF-1000XM5" data-price="298">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/sony,earbuds" alt="WF-1000XM5" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>WF-1000XM5</h3><p>Best-in-class truly wireless.</p><span class="price">$298</span><button class="buy-btn" onclick="addToCart('WF-1000XM5', 298)">Buy Now</button></div>
+        </div>
+        <!-- Card 5 -->
+        <div class="card" data-name="Bravia XR TV" data-price="1499">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/sony,tv" alt="Bravia XR TV" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Bravia XR TV</h3><p>Incredible 4K HDR picture.</p><span class="price">$1499</span><button class="buy-btn" onclick="addToCart('Bravia XR TV', 1499)">Buy Now</button></div>
+        </div>
+        <!-- Card 6 -->
+        <div class="card" data-name="Alpha a7 IV" data-price="2498">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/sony,camera" alt="Alpha a7 IV" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Alpha a7 IV</h3><p>Full-frame mirrorless camera.</p><span class="price">$2498</span><button class="buy-btn" onclick="addToCart('Alpha a7 IV', 2498)">Buy Now</button></div>
+        </div>
+        <!-- Card 7 -->
+        <div class="card" data-name="ZV-E10 Camera" data-price="698">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/vlogcamera" alt="ZV-E10 Camera" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>ZV-E10 Camera</h3><p>Made for vloggers and creators.</p><span class="price">$698</span><button class="buy-btn" onclick="addToCart('ZV-E10 Camera', 698)">Buy Now</button></div>
+        </div>
+        <!-- Card 8 -->
+        <div class="card" data-name="Xperia 1 V" data-price="1199">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/sony,smartphone" alt="Xperia 1 V" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Xperia 1 V</h3><p>Pro camera in a smartphone.</p><span class="price">$1199</span><button class="buy-btn" onclick="addToCart('Xperia 1 V', 1199)">Buy Now</button></div>
+        </div>
+        <!-- Card 9 -->
+        <div class="card" data-name="HT-A7000 Soundbar" data-price="1399">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/soundbar" alt="HT-A7000 Soundbar" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>HT-A7000 Soundbar</h3><p>7.1.2 channel Dolby Atmos.</p><span class="price">$1399</span><button class="buy-btn" onclick="addToCart('HT-A7000 Soundbar', 1399)">Buy Now</button></div>
+        </div>
+        <!-- Card 10 -->
+        <div class="card" data-name="PlayStation VR2" data-price="549">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/psvr2" alt="PlayStation VR2" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>PlayStation VR2</h3><p>Immerse yourself in reality.</p><span class="price">$549</span><button class="buy-btn" onclick="addToCart('PlayStation VR2', 549)">Buy Now</button></div>
+        </div>
+        <!-- Card 11 -->
+        <div class="card" data-name="SRS-XG300 Speaker" data-price="268">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/bluetoothspeaker" alt="SRS-XG300 Speaker" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>SRS-XG300 Speaker</h3><p>Powerful portable sound.</p><span class="price">$268</span><button class="buy-btn" onclick="addToCart('SRS-XG300 Speaker', 268)">Buy Now</button></div>
+        </div>
+        <!-- Card 12 -->
+        <div class="card" data-name="INZONE H9 Headset" data-price="298">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/gamingheadset" alt="INZONE H9 Headset" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>INZONE H9 Headset</h3><p>Gaming headset with noise cancel.</p><span class="price">$298</span><button class="buy-btn" onclick="addToCart('INZONE H9 Headset', 298)">Buy Now</button></div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <script src="footer.js"></script>
+
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <h2>Your Receipt</h2>
+            <div id="receipt-items"></div>
+            <hr>
+            <h3>Total Bill: $<span id="total-price">0</span></h3>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                <button onclick="openDeliveryForm()" class="checkout-btn"><i class="fas fa-truck"></i> Proceed to Delivery</button>
+                <button onclick="closeModal()" class="cancel-btn"><i class="fas fa-times"></i> Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="deliveryModal" class="modal">
+        <div class="modal-content">
+            <h2>Delivery Details</h2>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Full Name</label>
+                <input type="text" id="delName" placeholder="Enter your name" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Phone Number</label>
+                <input type="text" id="delPhone" placeholder="Enter phone number" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">City</label>
+                <input type="text" id="delCity" placeholder="Enter city name" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Area</label>
+                <input type="text" id="delArea" placeholder="Enter your area/block" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">House / Building No.</label>
+                <input type="text" id="delHouse" placeholder="Enter house or building no." style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="submitDelivery()" class="confirm-btn"><i class="fas fa-check-circle"></i> Confirm Order</button>
+                <button onclick="closeDeliveryForm()" class="cancel-btn"><i class="fas fa-times-circle"></i> Cancel</button>
+            </div>
+        </div>
+    </div>
+    <script src="run.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Z-MART | Samsung Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-shopping-bag"></i> Z-MART</a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <div class="dropdown">
+                <a href="#"><i class="fas fa-th"></i> Categories</a>
+                <div class="dropdown-menu">
+                    <a href="shoes.html"><i class="fas fa-shoe-prints"></i> Shoes</a>
+                    <a href="fan.html"><i class="fas fa-fan"></i> Fan</a>
+                    <a href="clothe.html"><i class="fas fa-shirt"></i> Clothes</a>
+                    <a href="fruit.html"><i class="fas fa-apple-alt"></i> Fruits</a>
+                    <a href="vegetable.html"><i class="fas fa-carrot"></i> Vegetables</a>
+                    <div class="nested-dropdown">
+                        <a href="#"><i class="fas fa-laptop"></i> Digital Gadgets <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 10px;"></i></a>
+                        <div class="nested-dropdown-menu">
+                            <a href="samsung.html"><i class="fas fa-mobile-alt"></i> Samsung</a>
+                            <a href="sony.html"><i class="fas fa-gamepad"></i> Sony</a>
+                            <a href="canon.html"><i class="fas fa-camera"></i> Canon</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="offer.html"><i class="fas fa-tags"></i> Offers</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        </div>
+        <div class="search-container">
+            <input type="text" id="productSearch" placeholder="Search Samsung..." onkeyup="searchProducts()">
+            <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="nav-controls">
+            <div class="cart-btn" onclick="showReceipt()" style="cursor: pointer; font-size: 20px; color: white;">
+                🛒 <span id="cart-count">0</span>
+            </div>
+            <a href="#" onclick="goToLogin(); return false;" id="loginBtn" style="color: #ccc; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.3s;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <button id="logoutBtn" onclick="logout()" class="logout-btn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <h1 style="text-align: center; margin-top: 30px; font-size: 32px;"><i class="fas fa-mobile"></i> Samsung Collection</h1>
+    
+    <div class="product-grid" id="grid">
+        <!-- Card 1 -->
+        <div class="card" data-name="Galaxy S24 Ultra" data-price="1299">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/samsung,galaxy" alt="Galaxy S24 Ultra" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Galaxy S24 Ultra</h3><p>Titanium body and AI features.</p><span class="price">$1299</span><button class="buy-btn" onclick="addToCart('Galaxy S24 Ultra', 1299)">Buy Now</button></div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card" data-name="Galaxy Z Fold 5" data-price="1799">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/foldablephone" alt="Galaxy Z Fold 5" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Galaxy Z Fold 5</h3><p>Expand your viewing area.</p><span class="price">$1799</span><button class="buy-btn" onclick="addToCart('Galaxy Z Fold 5', 1799)">Buy Now</button></div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card" data-name="Galaxy Z Flip 5" data-price="999">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/samsung,flip" alt="Galaxy Z Flip 5" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Galaxy Z Flip 5</h3><p>Compact foldable smartphone.</p><span class="price">$999</span><button class="buy-btn" onclick="addToCart('Galaxy Z Flip 5', 999)">Buy Now</button></div>
+        </div>
+        <!-- Card 4 -->
+        <div class="card" data-name="Galaxy S23 FE" data-price="599">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/samsung,smartphone" alt="Galaxy S23 FE" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Galaxy S23 FE</h3><p>Fan edition packed with power.</p><span class="price">$599</span><button class="buy-btn" onclick="addToCart('Galaxy S23 FE', 599)">Buy Now</button></div>
+        </div>
+        <!-- Card 5 -->
+        <div class="card" data-name="Galaxy A54 5G" data-price="449">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/samsung,mobile" alt="Galaxy A54 5G" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Galaxy A54 5G</h3><p>Awesome screen, awesome camera.</p><span class="price">$449</span><button class="buy-btn" onclick="addToCart('Galaxy A54 5G', 449)">Buy Now</button></div>
+        </div>
+        <!-- Card 6 -->
+        <div class="card" data-name="Galaxy Tab S9" data-price="799">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/samsung,tablet" alt="Galaxy Tab S9" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Galaxy Tab S9</h3><p>Dynamic AMOLED 2X display.</p><span class="price">$799</span><button class="buy-btn" onclick="addToCart('Galaxy Tab S9', 799)">Buy Now</button></div>
+        </div>
+        <!-- Card 7 -->
+        <div class="card" data-name="Galaxy Watch 6" data-price="299">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/samsung,watch" alt="Galaxy Watch 6" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Galaxy Watch 6</h3><p>Start your wellness journey.</p><span class="price">$299</span><button class="buy-btn" onclick="addToCart('Galaxy Watch 6', 299)">Buy Now</button></div>
+        </div>
+        <!-- Card 8 -->
+        <div class="card" data-name="Galaxy Buds2 Pro" data-price="229">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/samsung,earbuds" alt="Galaxy Buds2 Pro" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Galaxy Buds2 Pro</h3><p>Ultimate Hi-Fi sound.</p><span class="price">$229</span><button class="buy-btn" onclick="addToCart('Galaxy Buds2 Pro', 229)">Buy Now</button></div>
+        </div>
+        <!-- Card 9 -->
+        <div class="card" data-name="Neo QLED TV" data-price="1499">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/samsung,tv" alt="Neo QLED TV" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Neo QLED 4K TV</h3><p>A cinematic viewing experience.</p><span class="price">$1499</span><button class="buy-btn" onclick="addToCart('Neo QLED TV', 1499)">Buy Now</button></div>
+        </div>
+        <!-- Card 10 -->
+        <div class="card" data-name="Smart Monitor M8" data-price="699">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/samsung,monitor" alt="Smart Monitor M8" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Smart Monitor M8</h3><p>Do it all from one screen.</p><span class="price">$699</span><button class="buy-btn" onclick="addToCart('Smart Monitor M8', 699)">Buy Now</button></div>
+        </div>
+        <!-- Card 11 -->
+        <div class="card" data-name="Galaxy Book3 Pro" data-price="1449">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/samsung,laptop" alt="Galaxy Book3 Pro" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Galaxy Book3 Pro</h3><p>Thin, light and powerful.</p><span class="price">$1449</span><button class="buy-btn" onclick="addToCart('Galaxy Book3 Pro', 1449)">Buy Now</button></div>
+        </div>
+        <!-- Card 12 -->
+        <div class="card" data-name="SSD T9 Portable" data-price="129">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/samsung,ssd" alt="SSD T9 Portable" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>SSD T9 Portable</h3><p>High speed external storage.</p><span class="price">$129</span><button class="buy-btn" onclick="addToCart('SSD T9 Portable', 129)">Buy Now</button></div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <script src="footer.js"></script>
+
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <h2>Your Receipt</h2>
+            <div id="receipt-items"></div>
+            <hr>
+            <h3>Total Bill: $<span id="total-price">0</span></h3>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                <button onclick="openDeliveryForm()" class="checkout-btn"><i class="fas fa-truck"></i> Proceed to Delivery</button>
+                <button onclick="closeModal()" class="cancel-btn"><i class="fas fa-times"></i> Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="deliveryModal" class="modal">
+        <div class="modal-content">
+            <h2>Delivery Details</h2>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Full Name</label>
+                <input type="text" id="delName" placeholder="Enter your name" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Phone Number</label>
+                <input type="text" id="delPhone" placeholder="Enter phone number" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">City</label>
+                <input type="text" id="delCity" placeholder="Enter city name" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Area</label>
+                <input type="text" id="delArea" placeholder="Enter your area/block" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">House / Building No.</label>
+                <input type="text" id="delHouse" placeholder="Enter house or building no." style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="submitDelivery()" class="confirm-btn"><i class="fas fa-check-circle"></i> Confirm Order</button>
+                <button onclick="closeDeliveryForm()" class="cancel-btn"><i class="fas fa-times-circle"></i> Cancel</button>
+            </div>
+        </div>
+    </div>
+    <script src="run.js"></script>
+</body>
+</html>

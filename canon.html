@@ -1,0 +1,162 @@
+fruit<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Z-MART | Canon Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-shopping-bag"></i> Z-MART</a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <div class="dropdown">
+                <a href="#"><i class="fas fa-th"></i> Categories</a>
+                <div class="dropdown-menu">
+                    <a href="shoes.html"><i class="fas fa-shoe-prints"></i> Shoes</a>
+                    <a href="fan.html"><i class="fas fa-fan"></i> Fan</a>
+                    <a href="clothe.html"><i class="fas fa-shirt"></i> Clothes</a>
+                    <a href="fruit.html"><i class="fas fa-apple-alt"></i> Fruits</a>
+                    <a href="vegetable.html"><i class="fas fa-carrot"></i> Vegetables</a>
+                    <div class="nested-dropdown">
+                        <a href="#"><i class="fas fa-laptop"></i> Digital Gadgets <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 10px;"></i></a>
+                        <div class="nested-dropdown-menu">
+                            <a href="samsung.html"><i class="fas fa-mobile-alt"></i> Samsung</a>
+                            <a href="sony.html"><i class="fas fa-gamepad"></i> Sony</a>
+                            <a href="canon.html"><i class="fas fa-camera"></i> Canon</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="offer.html"><i class="fas fa-tags"></i> Offers</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        </div>
+        <div class="search-container">
+            <input type="text" id="productSearch" placeholder="Search Canon..." onkeyup="searchProducts()">
+            <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="nav-controls">
+            <div class="cart-btn" onclick="showReceipt()" style="cursor: pointer; font-size: 20px; color: white;">
+                🛒 <span id="cart-count">0</span>
+            </div>
+            <a href="#" onclick="goToLogin(); return false;" id="loginBtn" style="color: #ccc; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.3s;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <button id="logoutBtn" onclick="logout()" class="logout-btn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <h1 style="text-align: center; margin-top: 30px; font-size: 32px;"><i class="fas fa-camera"></i> Canon Collection</h1>
+    
+    <div class="product-grid" id="grid">
+        <!-- Card 1 -->
+        <div class="card" data-name="EOS R5 Camera" data-price="3899">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/canon,camera" alt="EOS R5 Camera" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>EOS R5 Camera</h3><p>High-resolution professional camera.</p><span class="price">$3899</span><button class="buy-btn" onclick="addToCart('EOS R5 Camera', 3899)">Buy Now</button></div>
+        </div>
+        <!-- Card 2 -->
+        <div class="card" data-name="EOS R6 Mark II" data-price="2499">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/mirrorlesscamera" alt="EOS R6 Mark II" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>EOS R6 Mark II</h3><p>Fast, versatile mirrorless camera.</p><span class="price">$2499</span><button class="buy-btn" onclick="addToCart('EOS R6 Mark II', 2499)">Buy Now</button></div>
+        </div>
+        <!-- Card 3 -->
+        <div class="card" data-name="EOS 5D Mark IV" data-price="2699">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/dslr" alt="EOS 5D Mark IV" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>EOS 5D Mark IV</h3><p>Legendary full-frame DSLR.</p><span class="price">$2699</span><button class="buy-btn" onclick="addToCart('EOS 5D Mark IV', 2699)">Buy Now</button></div>
+        </div>
+        <!-- Card 4 -->
+        <div class="card" data-name="EOS Rebel T8i" data-price="899">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/canon,dslr" alt="EOS Rebel T8i" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>EOS Rebel T8i</h3><p>Perfect for photography beginners.</p><span class="price">$899</span><button class="buy-btn" onclick="addToCart('EOS Rebel T8i', 899)">Buy Now</button></div>
+        </div>
+        <!-- Card 5 -->
+        <div class="card" data-name="EOS M50 Mark II" data-price="699">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/canon,mirrorless" alt="EOS M50 Mark II" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>EOS M50 Mark II</h3><p>Great mirrorless for vlogging.</p><span class="price">$699</span><button class="buy-btn" onclick="addToCart('EOS M50 Mark II', 699)">Buy Now</button></div>
+        </div>
+        <!-- Card 6 -->
+        <div class="card" data-name="PowerShot G7 X" data-price="749">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/compactcamera" alt="PowerShot G7 X" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>PowerShot G7 X</h3><p>Compact camera with big quality.</p><span class="price">$749</span><button class="buy-btn" onclick="addToCart('PowerShot G7 X', 749)">Buy Now</button></div>
+        </div>
+        <!-- Card 7 -->
+        <div class="card" data-name="RF 24-70mm Lens" data-price="2399">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/cameralens" alt="RF 24-70mm Lens" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>RF 24-70mm Lens</h3><p>Essential L-series zoom lens.</p><span class="price">$2399</span><button class="buy-btn" onclick="addToCart('RF 24-70mm Lens', 2399)">Buy Now</button></div>
+        </div>
+        <!-- Card 8 -->
+        <div class="card" data-name="RF 50mm f/1.8" data-price="199">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/lens,50mm" alt="RF 50mm f/1.8" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>RF 50mm f/1.8</h3><p>Compact and affordable prime lens.</p><span class="price">$199</span><button class="buy-btn" onclick="addToCart('RF 50mm f/1.8', 199)">Buy Now</button></div>
+        </div>
+        <!-- Card 9 -->
+        <div class="card" data-name="RF 70-200mm Lens" data-price="2799">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/telephotolens" alt="RF 70-200mm Lens" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>RF 70-200mm Lens</h3><p>Pro telephoto zoom performance.</p><span class="price">$2799</span><button class="buy-btn" onclick="addToCart('RF 70-200mm Lens', 2799)">Buy Now</button></div>
+        </div>
+        <!-- Card 10 -->
+        <div class="card" data-name="Speedlite 600EX" data-price="499">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/cameraflash" alt="Speedlite 600EX" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>Speedlite 600EX</h3><p>Powerful professional flash.</p><span class="price">$499</span><button class="buy-btn" onclick="addToCart('Speedlite 600EX', 499)">Buy Now</button></div>
+        </div>
+        <!-- Card 11 -->
+        <div class="card" data-name="PIXMA Pro-200" data-price="599">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/photoprinter" alt="PIXMA Pro-200" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>PIXMA Pro-200</h3><p>Professional photo printer.</p><span class="price">$599</span><button class="buy-btn" onclick="addToCart('PIXMA Pro-200', 599)">Buy Now</button></div>
+        </div>
+        <!-- Card 12 -->
+        <div class="card" data-name="EOS C70 Cinema" data-price="5499">
+            <div class="img-box"><img src="https://loremflickr.com/400/300/cinemacamera" alt="EOS C70 Cinema" class="responsive-img" loading="lazy"></div>
+            <div class="card-overlay"><h3>EOS C70 Cinema</h3><p>Next-generation cinema camera.</p><span class="price">$5499</span><button class="buy-btn" onclick="addToCart('EOS C70 Cinema', 5499)">Buy Now</button></div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <script src="footer.js"></script>
+
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <h2>Your Receipt</h2>
+            <div id="receipt-items"></div>
+            <hr>
+            <h3>Total Bill: $<span id="total-price">0</span></h3>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                <button onclick="openDeliveryForm()" class="checkout-btn"><i class="fas fa-truck"></i> Proceed to Delivery</button>
+                <button onclick="closeModal()" class="cancel-btn"><i class="fas fa-times"></i> Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="deliveryModal" class="modal">
+        <div class="modal-content">
+            <h2>Delivery Details</h2>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Full Name</label>
+                <input type="text" id="delName" placeholder="Enter your name" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Phone Number</label>
+                <input type="text" id="delPhone" placeholder="Enter phone number" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">City</label>
+                <input type="text" id="delCity" placeholder="Enter city name" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Area</label>
+                <input type="text" id="delArea" placeholder="Enter your area/block" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">House / Building No.</label>
+                <input type="text" id="delHouse" placeholder="Enter house or building no." style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="submitDelivery()" class="confirm-btn"><i class="fas fa-check-circle"></i> Confirm Order</button>
+                <button onclick="closeDeliveryForm()" class="cancel-btn"><i class="fas fa-times-circle"></i> Cancel</button>
+            </div>
+        </div>
+    </div>
+    <script src="run.js"></script>
+</body>
+</html>

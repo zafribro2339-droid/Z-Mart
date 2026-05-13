@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Z-MART</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- MOBILE NAV TOGGLE -->
+    <button id="navbarToggleBtn" onclick="toggleNavbar()" class="navbar-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- MAIN TOP NAVBAR (Logo, Links, Cart, Login) -->
+    <nav class="navbar" id="mainNavbar">
+        <a href="index.html" class="logo"><i class="fas fa-shopping-bag"></i> Z-MART</a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <div class="dropdown">
+                <a href="#"><i class="fas fa-th"></i> Categories</a>
+                <div class="dropdown-menu">
+                    <a href="shoes.html"><i class="fas fa-shoe-prints"></i> Shoes</a>
+                    <a href="fan.html"><i class="fas fa-fan"></i> Fan</a>
+                    <a href="clothe.html"><i class="fas fa-shirt"></i> Clothes</a>
+                    <a href="fruit.html"><i class="fas fa-apple-alt"></i> Fruits</a>
+                    <a href="vegetable.html"><i class="fas fa-carrot"></i> Vegetables</a>
+                    <div class="nested-dropdown">
+                        <a href="#"><i class="fas fa-laptop"></i> Digital Gadgets <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 10px;"></i></a>
+                        <div class="nested-dropdown-menu">
+                            <a href="samsung.html"><i class="fas fa-mobile-alt"></i> Samsung</a>
+                            <a href="sony.html"><i class="fas fa-gamepad"></i> Sony</a>
+                            <a href="canon.html"><i class="fas fa-camera"></i> Canon</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="offer.html"><i class="fas fa-tags"></i> Offers</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        </div>
+        <div class="search-container">
+            <input type="text" id="productSearch" placeholder="Search products..." onkeyup="searchProducts()">
+            <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="nav-controls">
+            <div class="cart-btn" onclick="showReceipt()" style="cursor: pointer; font-size: 20px; color: white;">
+                🛒 <span id="cart-count">0</span>
+            </div>
+            <a href="#" onclick="goToLogin(); return false;" id="loginBtn" style="color: #ccc; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.3s;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <button id="logoutBtn" onclick="logout()" class="logout-btn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <!-- HERO SLIDER SECTION (Only visible on Home Page) -->
+    <div class="slider-container">
+        <div class="slider">
+            <div class="slide active">
+                <img src="data:image/jpeg;base64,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EBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERAREQEREBERA//9k=" alt="Smart Watch" class="responsive-img">
+                <div class="slide-text"><h1>Latest Smart Watches</h1></div>
+            </div>
+            <div class="slide">
+                <img src="data:image/jpeg;base64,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" alt="Premium Shoes" class="responsive-img">
+                <div class="slide-text"><h1>Premium Shoes Collection</h1></div>
+            </div>
+            <div class="slide">
+                <img src="data:image/jpeg;base64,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" alt="Best Deals" class="responsive-img">
+                <div class="slide-text"><h1>Wireless Headphones
+</h1></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CATEGORY 1: DIGITAL GADGETS -->
+    <div class="category-section" style="margin-top: 20px;">
+        <div class="category-header">
+            <h2><i class="fas fa-laptop"></i> Digital Gadgets</h2>
+            <a href="#" class="view-more-btn">View More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="product-grid category-grid">
+            <div class="card" data-name="Smart Watch" data-price="150">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/smartwatch" alt="Smart Watch" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-overlay">
+                    <h3>Smart Watch</h3>
+                    <p>Latest model with health tracking.</p>
+                    <span class="price">$150</span>
+                    <button class="buy-btn" onclick="addToCart('Smart Watch', 150)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card" data-name="Wireless Earbuds" data-price="120">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/earbuds" alt="Wireless Earbuds" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-overlay">
+                    <h3>Wireless Earbuds</h3>
+                    <p>Noise-canceling with 24-hour battery.</p>
+                    <span class="price">$120</span>
+                    <button class="buy-btn" onclick="addToCart('Wireless Earbuds', 120)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card" data-name="Tablet" data-price="350">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/tablet" alt="Tablet" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-overlay">
+                    <h3>Tablet</h3>
+                    <p>10.5-inch display, 128GB storage.</p>
+                    <span class="price">$350</span>
+                    <button class="buy-btn" onclick="addToCart('Tablet', 350)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card" data-name="Laptop" data-price="899">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/laptop" alt="Laptop" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-overlay">
+                    <h3>Laptop</h3>
+                    <p>15.6-inch, Intel i7, 16GB RAM.</p>
+                    <span class="price">$899</span>
+                    <button class="buy-btn" onclick="addToCart('Laptop', 899)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CATEGORY 2: SHOES COLLECTION -->
+    <div class="category-section">
+        <div class="category-header">
+            <h2><i class="fas fa-shoe-prints"></i> Shoes Collection</h2>
+            <a href="shoes.html" class="view-more-btn">View More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="product-grid category-grid">
+            <div class="card" data-name="Running Shoes" data-price="120">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/running,shoes" alt="Running Shoes" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-overlay">
+                    <h3>Running Shoes</h3>
+                    <p>Lightweight and comfortable for all day wear.</p>
+                    <span class="price">$120</span>
+                    <button class="buy-btn" onclick="addToCart('Running Shoes', 120)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card" data-name="Casual Sneakers" data-price="95">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/sneakers" alt="Casual Sneakers" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-overlay">
+                    <h3>Casual Sneakers</h3>
+                    <p>Stylish everyday sneakers for casual wear.</p>
+                    <span class="price">$95</span>
+                    <button class="buy-btn" onclick="addToCart('Casual Sneakers', 95)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card" data-name="Formal Shoes" data-price="180">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/formal,shoes" alt="Formal Shoes" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-overlay">
+                    <h3>Formal Shoes</h3>
+                    <p>Elegant formal shoes for special occasions.</p>
+                    <span class="price">$180</span>
+                    <button class="buy-btn" onclick="addToCart('Formal Shoes', 180)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card" data-name="Winter Boots" data-price="200">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/winter,boots" alt="Winter Boots" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-overlay">
+                    <h3>Winter Boots</h3>
+                    <p>Warm and waterproof winter boots.</p>
+                    <span class="price">$200</span>
+                    <button class="buy-btn" onclick="addToCart('Winter Boots', 200)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CATEGORY 3: CLOTHING & APPAREL -->
+    <div class="category-section">
+        <div class="category-header">
+            <h2><i class="fas fa-tshirt"></i> Clothing Collection</h2>
+            <a href="clothe.html" class="view-more-btn">View More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="product-grid category-grid">
+            <div class="card" data-name="Cotton T-Shirt" data-price="25">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/tshirt" alt="Cotton T-Shirt" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h3>Cotton T-Shirt</h3>
+                    <p>Comfortable everyday wear.</p>
+                    <div class="size-selector">
+                        <button class="size-btn">S</button>
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">L</button>
+                        <button class="size-btn">XL</button>
+                    </div>
+                    <span class="price">$25</span>
+                    <button class="buy-btn" onclick="addClothingToCart(this, 'Cotton T-Shirt', 25)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card" data-name="Casual Shirt" data-price="35">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/shirt,casual" alt="Casual Shirt" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h3>Casual Shirt</h3>
+                    <p>Perfect for a relaxed look.</p>
+                    <div class="size-selector">
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">L</button>
+                        <button class="size-btn">XL</button>
+                    </div>
+                    <span class="price">$35</span>
+                    <button class="buy-btn" onclick="addClothingToCart(this, 'Casual Shirt', 35)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card" data-name="Denim Jeans" data-price="60">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/jeans" alt="Denim Jeans" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h3>Denim Jeans</h3>
+                    <p>Durable and stylish denim.</p>
+                    <div class="size-selector">
+                        <button class="size-btn">30</button>
+                        <button class="size-btn">32</button>
+                        <button class="size-btn">34</button>
+                    </div>
+                    <span class="price">$60</span>
+                    <button class="buy-btn" onclick="addClothingToCart(this, 'Denim Jeans', 60)">Buy Now</button>
+                </div>
+            </div>
+            <div class="card" data-name="Leather Jacket" data-price="120">
+                <div class="img-box">
+                    <img src="https://loremflickr.com/400/300/leatherjacket" alt="Leather Jacket" class="responsive-img" loading="lazy">
+                </div>
+                <div class="card-content">
+                    <h3>Leather Jacket</h3>
+                    <p>Premium quality leather jacket.</p>
+                    <div class="size-selector">
+                        <button class="size-btn">M</button>
+                        <button class="size-btn">L</button>
+                        <button class="size-btn">XL</button>
+                    </div>
+                    <span class="price">$120</span>
+                    <button class="buy-btn" onclick="addClothingToCart(this, 'Leather Jacket', 120)">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER INJECTION PLACEHOLDER (Controlled by footer.js) -->
+    <div id="footer-placeholder"></div>
+    <script src="footer.js"></script>
+
+    <!-- RECEIPT MODAL (Hidden by default, shown via JS) -->
+    <div id="receiptModal" class="modal">
+        <div class="modal-content">
+            <h2>Your Receipt</h2>
+            <div id="receipt-items"></div>
+            <hr>
+            <h3>Total Bill: $<span id="total-price">0</span></h3>
+            <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                <button onclick="openDeliveryForm()" class="checkout-btn"><i class="fas fa-truck"></i> Proceed to Delivery</button>
+                <button onclick="closeModal()" class="cancel-btn"><i class="fas fa-times"></i> Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DELIVERY MODAL (Hidden by default, shown via JS) -->
+    <div id="deliveryModal" class="modal">
+        <div class="modal-content">
+            <h2>Delivery Details</h2>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Full Name</label>
+                <input type="text" id="delName" placeholder="Enter your name" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Phone Number</label>
+                <input type="text" id="delPhone" placeholder="Enter phone number" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">City</label>
+                <input type="text" id="delCity" placeholder="Enter city name" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">Area</label>
+                <input type="text" id="delArea" placeholder="Enter your area/block" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div class="input-group" style="text-align: left; margin-bottom: 15px;">
+                <label style="display: block; margin-bottom: 5px; font-weight: bold; color: #333;">House / Building No.</label>
+                <input type="text" id="delHouse" placeholder="Enter house or building no." style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 8px; outline: none;">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="submitDelivery()" class="confirm-btn"><i class="fas fa-check-circle"></i> Confirm Order</button>
+                <button onclick="closeDeliveryForm()" class="cancel-btn"><i class="fas fa-times-circle"></i> Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN SCRIPT FILE -->
+    <script src="run.js"></script>
+</body>
+</html>

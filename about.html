@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Z-MART | About Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo"><i class="fas fa-shopping-bag"></i> Z-MART</a>
+        <div class="nav-links">
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <div class="dropdown">
+                <a href="#"><i class="fas fa-th"></i> Categories</a>
+                <div class="dropdown-menu">
+                    <a href="shoes.html"><i class="fas fa-shoe-prints"></i> Shoes</a>
+                    <a href="fan.html"><i class="fas fa-fan"></i> Fan</a>
+                    <a href="clothe.html"><i class="fas fa-shirt"></i> Clothes</a>
+                    <a href="fruit.html"><i class="fas fa-apple-alt"></i> Fruits</a>
+                    <a href="vegetable.html"><i class="fas fa-carrot"></i> Vegetables</a>
+                    <div class="nested-dropdown">
+                        <a href="#"><i class="fas fa-laptop"></i> Digital Gadgets <i class="fas fa-chevron-right" style="margin-left: auto; font-size: 10px;"></i></a>
+                        <div class="nested-dropdown-menu">
+                            <a href="samsung.html"><i class="fas fa-mobile-alt"></i> Samsung</a>
+                            <a href="sony.html"><i class="fas fa-gamepad"></i> Sony</a>
+                            <a href="canon.html"><i class="fas fa-camera"></i> Canon</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <a href="offer.html"><i class="fas fa-tags"></i> Offers</a>
+            <a href="about.html"><i class="fas fa-info-circle"></i> About</a>
+        </div>
+        <div class="search-container">
+            <input type="text" id="productSearch" placeholder="Search..." onkeyup="searchProducts()">
+            <button class="search-btn" onclick="searchProducts()"><i class="fas fa-search"></i> Search</button>
+        </div>
+        <div class="nav-controls">
+            <div class="cart-btn" onclick="showReceipt()" style="cursor: pointer; font-size: 20px; color: white;">
+                🛒 <span id="cart-count">0</span>
+            </div>
+            <a href="#" onclick="goToLogin(); return false;" id="loginBtn" style="color: #ccc; text-decoration: none; display: flex; align-items: center; gap: 8px; transition: 0.3s;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <button id="logoutBtn" onclick="logout()" class="logout-btn" style="display:none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <!-- ABOUT SECTION -->
+    <div class="about-section">
+        <div class="about-content">
+            <h2>About Z-MART</h2>
+            <p>Welcome to Z-MART, your ultimate destination for high-quality products. We offer a wide range of categories including electronics, fashionable clothing, footwear, and home appliances. Our mission is to provide you with the best shopping experience, unbeatable prices, and excellent customer service.</p>
+            <p>We believe in delivering trust and quality right to your doorstep. Explore our diverse collection and find everything you need in one place.</p>
+            
+            <!-- CONTACT INFO ON THE LEFT SIDE -->
+            <div class="contact-info">
+                <h3>Contact Us</h3>
+                <p>Feel free to reach out to us through any of the following channels:</p>
+                <div class="contact-buttons">
+                    <a href="tel:+923024973943" class="contact-btn btn-call"><i class="fas fa-phone-alt"></i> Call Us</a>
+                    <a href="https://wa.me/923024973943" target="_blank" class="contact-btn btn-wa"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                    <a href="mailto:su92-bsitm-f24-044@superior.edu.pk" class="contact-btn btn-email"><i class="fas fa-envelope"></i> Email</a>
+                    <a href="https://maps.app.goo.gl/UU6su6EYwWrGTLB48" target="_blank" class="contact-btn btn-map"><i class="fas fa-map-marker-alt"></i> Location</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- IMAGE ON THE RIGHT SIDE -->
+        <div class="about-image">
+            <img src="https://loremflickr.com/400/300/store,logo" alt="Z-MART Logo">
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+    <script src="footer.js"></script>
+
+    <script src="run.js"></script>
+</body>
+</html
